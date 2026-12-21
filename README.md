@@ -6,8 +6,6 @@ I built this lab to connect an Ubuntu VM on my laptop to a private PostgreSQL da
 
 ## Architecture
 
-Open the [editable diagrams.net topology](diagrams/hybrid-cloud-topology.drawio) using [diagrams.net](https://app.diagrams.net/) (File → Open from → Device). The diagram was created using the diagrams.net web editor.
-
 ```mermaid
 flowchart LR
   subgraph LAN["On-premises • VirtualBox"]
@@ -65,13 +63,6 @@ Traffic from the application crosses the on-prem gateway and encrypted WireGuard
 | End-to-end after VM restarts | 4/4 replies, 0% loss, 26.554 ms average RTT; TCP 5432 and verified TLS SELECT succeeded |
 
 One early database connection timed out. I retried it, and every test after that passed. These results show the lab working when I tested it, not an uptime promise.
-
-## Documentation
-
-- [Security review and remaining hardening](docs/security-review.md)
-- [Troubleshooting case studies](docs/troubleshooting.md)
-- [Operations and restart runbook](docs/operations-runbook.md)
-- [Validation evidence and SQL examples](docs/validation.md)
 
 ## Scope and next steps
 
