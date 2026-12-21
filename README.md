@@ -1,8 +1,8 @@
 # Secure hybrid-cloud connectivity lab
 
-A hands-on networking and cloud engineering project connecting a local Ubuntu application VM to a private PostgreSQL instance on AWS through a self-managed, routed WireGuard site-to-site tunnel.
+I built this lab to connect an Ubuntu VM on my laptop to a private PostgreSQL database on AWS, through a WireGuard site-to-site tunnel that I set up and route myself. The database never gets a public IP, so the tunnel is the only way in.
 
-**Status:** Core connectivity, application-level access, access restrictions and restart recovery demonstrated. This is a student lab, not a production deployment or formal audit.
+**Status:** The tunnel, database access, access limits and restart recovery all work, and the tests below show it. This is a student lab I built to learn, not a production deployment or a formal audit.
 
 ## Architecture
 
@@ -64,7 +64,7 @@ Traffic from the application crosses the on-prem gateway and encrypted WireGuard
 | AWS restart | PostgreSQL online; gateway forwarding and persistent firewall active; original row retained |
 | End-to-end after VM restarts | 4/4 replies, 0% loss, 26.554 ms average RTT; TCP 5432 and verified TLS SELECT succeeded |
 
-One earlier database connection timed out, but retry and subsequent tests succeeded. These results demonstrate lab functionality at test time, not an uptime or availability SLA.
+One early database connection timed out. I retried it, and every test after that passed. These results show the lab working when I tested it, not an uptime promise.
 
 ## Documentation
 
@@ -75,7 +75,7 @@ One earlier database connection timed out, but retry and subsequent tests succee
 
 ## Scope and next steps
 
-The working application is a PostgreSQL client and sample event table, not a deployed web service. Provisioning and configuration were performed manually; no Terraform or CI/CD implementation is claimed. Future work: infrastructure as code, backup and restore drill, certificate rotation, monitoring and alerting, and redundant gateways. Public addresses, actual credentials, keys and AWS resource IDs are intentionally excluded.
+Right now the application is a PostgreSQL client and a sample event table, not a deployed web service. I set everything up by hand, so there's no Terraform or CI/CD here yet. Next, I'd like to add infrastructure as code, a backup and restore drill, certificate rotation, monitoring and alerting, and a second gateway. I left out public addresses, credentials, keys and AWS resource IDs on purpose.
 
 ## References
 
